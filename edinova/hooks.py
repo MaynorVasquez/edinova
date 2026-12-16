@@ -7,12 +7,6 @@ app_license = "mit"
 
 fixtures = [
     {
-        "doctype": "Workspace",
-        "filters": [
-            ["name", "in", ["Edinova"]]
-        ]
-    },
-    {
         "dt": "Custom Field",
         "filters": [
             ["name", "in", [
