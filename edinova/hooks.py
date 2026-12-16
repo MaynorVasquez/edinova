@@ -5,6 +5,15 @@ app_description = "Consumo de ordenes de venta por parte de walmart"
 app_email = "vasquez158@gmail.com"
 app_license = "mit"
 
+add_to_apps_screen = [
+    {
+        "name": "edinova",
+        "title": "Edinova",
+        "route": "/desk/edinova/edinova",
+        "has_permission": "edinova.permissions.has_app_permission",
+    },
+]
+
 fixtures = [
     {
         "dt": "Custom Field",
