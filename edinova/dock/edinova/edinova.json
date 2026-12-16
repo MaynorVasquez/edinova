@@ -1,0 +1,23 @@
+{
+ "app": "edinova",
+ "creation": "2026-12-16 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "integrations-cable-soft",
+   "link_to": "Edinova",
+   "link_type": "Sidebar",
+   "title": "Edinova"
+  }
+ ],
+ "modified": "2026-12-16 00:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "edinova",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}
