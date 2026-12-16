@@ -3,7 +3,7 @@
 
 from unittest.mock import Mock, call, patch
 
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 
 from edinova.api.erpnext_orden_venta import (
     EdinovaSyncError,
@@ -22,7 +22,7 @@ from edinova.edinova.doctype.edinova_sincronizar_ordenes_de_venta.edinova_sincro
 )
 
 
-class TestValidarCantidades(FrappeTestCase):
+class TestValidarCantidades(IntegrationTestCase):
     def test_match_cuando_distribuido_iguala_esperado(self):
         ordenes = [{
             "purchaseOrderNumber": {"po": "PO-1"},
@@ -72,7 +72,7 @@ class TestValidarCantidades(FrappeTestCase):
         self.assertEqual(item["distributedQuantity"], 10)
 
 
-class TestCalcularPrecioNegociado(FrappeTestCase):
+class TestCalcularPrecioNegociado(IntegrationTestCase):
     def test_sin_iva_ni_descuento(self):
         descuentos = {"ITM-1": {"descuento": None, "iva": None}}
         self.assertEqual(calcular_precio_negociado("ITM-1", 100, descuentos), 100)
@@ -108,7 +108,7 @@ class TestCalcularPrecioNegociado(FrappeTestCase):
             calcular_precio_negociado("ITM-1", 100, descuentos)
 
 
-class TestNormalizarOrden(FrappeTestCase):
+class TestNormalizarOrden(IntegrationTestCase):
     def build_order(self, quantity):
         return {
             "purchaseOrderNumber": {"po": "PO-1", "datePO": "202608101200"},
@@ -172,7 +172,7 @@ class TestNormalizarOrden(FrappeTestCase):
         self.assertEqual(len(normalized["merchandisedistribution"]), 2)
 
 
-class TestCargarItemsPorEAN(FrappeTestCase):
+class TestCargarItemsPorEAN(IntegrationTestCase):
     @patch("edinova.api.erpnext_orden_venta.frappe.get_all")
     def test_returns_unique_active_item(self, get_all):
         get_all.return_value = [
@@ -199,7 +199,7 @@ class TestCargarItemsPorEAN(FrappeTestCase):
             _cargar_items_por_ean(["111"])
 
 
-class TestIdempotenciaPorGLN(FrappeTestCase):
+class TestIdempotenciaPorGLN(IntegrationTestCase):
     @patch("edinova.api.erpnext_orden_venta.frappe.db.exists")
     def test_same_po_allows_different_glns(self, exists):
         exists.side_effect = [True, False]
@@ -230,7 +230,7 @@ class TestIdempotenciaPorGLN(FrappeTestCase):
         )
 
 
-class TestSyncLock(FrappeTestCase):
+class TestSyncLock(IntegrationTestCase):
     @patch(
         "edinova.edinova.doctype.edinova_sincronizar_ordenes_de_venta."
         "edinova_sincronizar_ordenes_de_venta._sweep_stale_syncs"
@@ -240,12 +240,11 @@ class TestSyncLock(FrappeTestCase):
         "edinova_sincronizar_ordenes_de_venta.frappe.cache"
     )
     def test_acquires_redis_lock_atomically(self, get_cache, sweep):
-        cache = Mock()
+        cache = get_cache
         lock = Mock()
         lock.acquire.return_value = True
         cache.make_key.return_value = b"site|edinova:sync_lock"
         cache.lock.return_value = lock
-        get_cache.return_value = cache
 
         acquired_lock, owner = _adquirir_lock("SYNC-1")
 
@@ -271,12 +270,11 @@ class TestSyncLock(FrappeTestCase):
         "edinova_sincronizar_ordenes_de_venta.frappe.cache"
     )
     def test_reports_owner_when_lock_is_busy(self, get_cache, _sweep):
-        cache = Mock()
+        cache = get_cache
         lock = Mock()
         lock.acquire.return_value = False
         cache.lock.return_value = lock
         cache.get_value.return_value = "SYNC-ACTIVE"
-        get_cache.return_value = cache
 
         acquired_lock, owner = _adquirir_lock("SYNC-2")
 
@@ -289,9 +287,8 @@ class TestSyncLock(FrappeTestCase):
         "edinova_sincronizar_ordenes_de_venta.frappe.cache"
     )
     def test_releases_only_its_own_owner_marker(self, get_cache):
-        cache = Mock()
+        cache = get_cache
         cache.get_value.return_value = "SYNC-1"
-        get_cache.return_value = cache
         lock = Mock()
 
         _liberar_lock(lock, "SYNC-1")
@@ -300,5 +297,5 @@ class TestSyncLock(FrappeTestCase):
         cache.delete_value.assert_called_once_with(LOCK_OWNER_KEY)
 
 
-class TestEdinovaSincronizarOrdenesdeVenta(FrappeTestCase):
+class TestEdinovaSincronizarOrdenesdeVenta(IntegrationTestCase):
     pass

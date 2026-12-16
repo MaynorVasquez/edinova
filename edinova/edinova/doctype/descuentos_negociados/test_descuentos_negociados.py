@@ -3,7 +3,7 @@
 
 from unittest.mock import MagicMock, call, patch
 
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 
 from edinova.edinova.doctype.descuentos_negociados.descuentos_negociados import (
 	_base_item_code,
@@ -15,7 +15,7 @@ from edinova.edinova.doctype.descuentos_negociados.descuentos_negociados import 
 )
 
 
-class TestDescuentosNegociados(FrappeTestCase):
+class TestDescuentosNegociados(IntegrationTestCase):
 	def test_portable_template_has_expected_products_and_branches(self):
 		template = _load_template()
 

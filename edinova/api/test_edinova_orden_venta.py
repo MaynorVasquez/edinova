@@ -1,7 +1,7 @@
 from unittest.mock import Mock, patch
 
 import requests
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 
 from edinova.api.edinova_orden_venta import (
 	REQUEST_TIMEOUT,
@@ -10,7 +10,7 @@ from edinova.api.edinova_orden_venta import (
 )
 
 
-class TestGetOrdenesVenta(FrappeTestCase):
+class TestGetOrdenesVenta(IntegrationTestCase):
 	def setUp(self):
 		self.config = {
 			"nit": "1234567",

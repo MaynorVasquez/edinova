@@ -88,7 +88,7 @@ def _sweep_stale_syncs(exclude: str | None = None) -> int:
 def _adquirir_lock(docname: str) -> tuple[object | None, str | None]:
     """Acquire the global sync lock atomically and return lock plus current owner."""
     _sweep_stale_syncs(exclude=docname)
-    cache = frappe.cache()
+    cache = frappe.cache
     lock = cache.lock(
         cache.make_key(LOCK_KEY),
         timeout=LOCK_TTL_SEC,
@@ -106,7 +106,7 @@ def _adquirir_lock(docname: str) -> tuple[object | None, str | None]:
 def _liberar_lock(lock: object | None, docname: str) -> None:
     if lock is None:
         return
-    cache = frappe.cache()
+    cache = frappe.cache
     try:
         lock.release()
     except LockError:

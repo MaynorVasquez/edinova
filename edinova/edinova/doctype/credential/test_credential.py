@@ -4,7 +4,7 @@
 from unittest.mock import Mock, patch
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 
 from edinova.api.credential import get_config
 from edinova.edinova.doctype.credential.credential import Credential, get_token_for_copy
@@ -13,7 +13,7 @@ from edinova.patches.v1_0.migrate_credential_token_to_password import (
 )
 
 
-class TestCredential(FrappeTestCase):
+class TestCredential(IntegrationTestCase):
 	@patch("edinova.api.credential.frappe.get_doc")
 	def test_get_config_reads_encrypted_token(self, get_doc):
 		credentials = Mock(nit="1234567", url="https://example.test/orders")
